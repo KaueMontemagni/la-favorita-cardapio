@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <meta name="theme-color" content="#0b0b0d">
+
+    <meta name="description"
+        content="Cardápio digital La Favorita Food - Lanches, combos, porções e promoções.">
+
+    <title>La Favorita Food 🍔</title>
+
+    <!-- FONTES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+
+    <style>
+
+        /* =========================
+           CONFIGURAÇÕES
+        ========================= */
+
+        :root {
+            --preto: #080809;
+            --preto2: #111114;
+            --card: #18181c;
+
+            --vermelho: #e3131f;
+            --vermelho-escuro: #a80812;
+
+            --amarelo: #ffbf35;
+
+            --branco: #ffffff;
+            --cinza: #a6a6ad;
+
+            --borda: rgba(255,255,255,0.08);
+
+            --fonte-titulo: "Anton", sans-serif;
+            --fonte: "Poppins", sans-serif;
+        }
+
+
+        /* =========================
+           RESET
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background:
+                radial-gradient(
+                    circle at top,
+                    #241012 0%,
+                    var(--preto) 45%
+                );
+
+            color: var(--branco);
+
+            font-family: var(--fonte);
+
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+
+        /* =========================
+           CONTAINER
+        ========================= */
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+
+            margin: auto;
+
+            padding: 0 18px;
+        }
+
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            min-height: 390px;
+
+            display: flex;
+            flex-direction: column;
+
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+
+            padding: 50px 20px 40px;
+
+            position: relative;
+        }
+
+        .hero::before {
+            content: "";
+
+            position: absolute;
+
+            width: 260px;
+            height: 260px;
+
+            background: var(--vermelho);
+
+            filter: blur(130px);
+
+            opacity: .20;
+
+            top: -80px;
+            left: 50%;
+
+            transform: translateX(-50%);
+        }
+
+
+        .truck-icon {
+            font-size: 55px;
+
+            margin-bottom: 10px;
+
+            animation: flutuar 3s ease-in-out infinite;
+        }
+
+        @keyframes flutuar {
+
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+
+        .logo {
+            font-family: var(--fonte-titulo);
+
+            font-size: clamp(48px, 14vw, 75px);
+
+            line-height: .95;
+
+            letter-spacing: 1px;
+
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--vermelho);
+        }
+
+
+        .slogan {
+            margin-top: 15px;
+
+            font-size: 15px;
+
+            color: var(--cinza);
+
+            max-width: 330px;
+        }
+
+
+        .hero-badge {
+
+            margin-top: 25px;
+
+            background: rgba(255,255,255,.06);
+
+            border: 1px solid var(--borda);
+
+            padding: 9px 16px;
+
+            border-radius: 50px;
+
+            font-size: 12px;
+
+            color: #ddd;
+        }
+
+        .hero-badge span {
+            color: var(--amarelo);
+        }
+
+
+        /* =========================
+           CATEGORIAS
+        ========================= */
+
+        .categorias-wrapper {
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+
+            background: rgba(8,8,9,.94);
+
+            backdrop-filter: blur(15px);
+
+            border-bottom: 1px solid var(--borda);
+        }
+
+
+        .categorias {
+
+            max-width: 550px;
+
+            margin: auto;
+
+            padding: 13px 18px;
+
+            display: flex;
+
+            gap: 10px;
+
+            overflow-x: auto;
+
+            scrollbar-width: none;
+        }
+
+        .categorias::-webkit-scrollbar {
+            display: none;
+        }
+
+
+        .categoria {
+
+            flex-shrink: 0;
+
+            background: #18181b;
+
+            border: 1px solid var(--borda);
+
+            color: #aaa;
+
+            padding: 9px 15px;
+
+            border-radius: 30px;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            transition: .3s;
+        }
+
+        .categoria:hover,
+        .categoria.ativa {
+
+            background: var(--vermelho);
+
+            color: white;
+
+            border-color: var(--vermelho);
+        }
+
+
+        /* =========================
+           SEÇÕES
+        ========================= */
+
+        section.menu-section {
+
+            padding: 38px 0 5px;
+        }
+
+
+        .titulo-secao {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            margin-bottom: 20px;
+        }
+
+        .titulo-secao h2 {
+
+            font-family: var(--fonte-titulo);
+
+            font-size: 30px;
+
+            letter-spacing: .5px;
+        }
+
+        .linha {
+
+            height: 3px;
+
+            width: 35px;
+
+            background: var(--vermelho);
+
+            border-radius: 10px;
+        }
+
+
+        /* =========================
+           CARDS
+        ========================= */
+
+        .produto {
+
+            background: linear-gradient(
+                145deg,
+                #1d1d21,
+                #131316
+            );
+
+            border: 1px solid var(--borda);
+
+            border-radius: 18px;
+
+            overflow: hidden;
+
+            margin-bottom: 18px;
+
+            box-shadow:
+                0 12px 30px rgba(0,0,0,.3);
+
+            transition: .3s;
+
+            animation: aparecer .6s ease both;
+        }
+
+        .produto:hover {
+
+            transform: translateY(-3px);
+
+            border-color: rgba(227,19,31,.4);
+        }
+
+
+        @keyframes aparecer {
+
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+        .produto-imagem {
+
+            width: 100%;
+
+            height: 220px;
+
+            object-fit: cover;
+
+            background: #222;
+        }
+
+
+        .produto-info {
+
+            padding: 18px;
+        }
+
+
+        .produto-topo {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: flex-start;
+
+            gap: 15px;
+        }
+
+
+        .produto-nome {
+
+            font-size: 19px;
+
+            font-weight: 800;
+
+            text-transform: uppercase;
+        }
+
+
+        .produto-preco {
+
+            color: var(--amarelo);
+
+            font-size: 18px;
+
+            font-weight: 800;
+
+            white-space: nowrap;
+        }
+
+
+        .produto-descricao {
+
+            color: var(--cinza);
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+            margin-top: 7px;
+        }
+
+
+        .ingredientes {
+
+            color: #777;
+
+            font-size: 11px;
+
+            margin-top: 8px;
+
+            line-height: 1.5;
+        }
+
+
+        /* =========================
+           PROMOÇÕES
+        ========================= */
+
+        .promocoes {
+
+            margin-top: 35px;
+        }
+
+
+        .promo-card {
+
+            position: relative;
+
+            overflow: hidden;
+
+            border-radius: 20px;
+
+            padding: 25px 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--vermelho),
+                    var(--vermelho-escuro)
+                );
+
+            box-shadow:
+                0 15px 40px rgba(227,19,31,.25);
+
+            margin-bottom: 18px;
+        }
+
+
+        .promo-card::after {
+
+            content: "🔥";
+
+            position: absolute;
+
+            right: -5px;
+
+            bottom: -20px;
+
+            font-size: 100px;
+
+            opacity: .12;
+
+            transform: rotate(-15deg);
+        }
+
+
+        .promo-label {
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+
+            color: #ffdede;
+        }
+
+
+        .promo-nome {
+
+            font-family: var(--fonte-titulo);
+
+            font-size: 34px;
+
+            margin: 5px 0;
+        }
+
+
+        .promo-descricao {
+
+            font-size: 13px;
+
+            color: #ffecec;
+
+            max-width: 300px;
+
+            line-height: 1.5;
+        }
+
+
+        .promo-preco {
+
+            margin-top: 15px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+        }
+
+
+        .promo-antigo {
+
+            text-decoration: line-through;
+
+            color: #ffc4c4;
+
+            font-size: 13px;
+        }
+
+
+        .promo-novo {
+
+            font-size: 26px;
+
+            font-weight: 800;
+
+            color: var(--amarelo);
+        }
+
+
+        /* =========================
+           DESTAQUE
+        ========================= */
+
+        .destaque {
+
+            margin-top: 35px;
+
+            border-radius: 22px;
+
+            overflow: hidden;
+
+            position: relative;
+
+            min-height: 350px;
+
+            background: #151518;
+        }
+
+
+        .destaque img {
+
+            width: 100%;
+
+            height: 350px;
+
+            object-fit: cover;
+
+            opacity: .65;
+        }
+
+
+        .destaque::after {
+
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+                linear-gradient(
+                    transparent 20%,
+                    rgba(0,0,0,.95) 100%
+                );
+        }
+
+
+        .destaque-info {
+
+            position: absolute;
+
+            z-index: 2;
+
+            bottom: 25px;
+
+            left: 22px;
+
+            right: 22px;
+        }
+
+
+        .destaque-label {
+
+            color: var(--amarelo);
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            text-transform: uppercase;
+        }
+
+
+        .destaque h2 {
+
+            font-family: var(--fonte-titulo);
+
+            font-size: 38px;
+
+            margin: 5px 0;
+        }
+
+
+        .destaque p {
+
+            color: #ddd;
+
+            font-size: 13px;
+
+            line-height: 1.5;
+        }
+
+
+        .destaque-preco {
+
+            display: inline-block;
+
+            margin-top: 10px;
+
+            color: var(--amarelo);
+
+            font-size: 22px;
+
+            font-weight: 800;
+        }
+
+
+        /* =========================
+           INSTAGRAM
+        ========================= */
+
+        .instagram {
+
+            text-align: center;
+
+            margin: 55px 0 35px;
+
+            padding: 30px 20px;
+
+            background: #151518;
+
+            border: 1px solid var(--borda);
+
+            border-radius: 22px;
+        }
+
+
+        .instagram-icon {
+
+            font-size: 40px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .instagram h2 {
+
+            font-family: var(--fonte-titulo);
+
+            font-size: 28px;
+        }
+
+
+        .instagram p {
+
+            color: var(--cinza);
+
+            font-size: 13px;
+
+            margin: 7px 0 18px;
+        }
+
+
+        .instagram-user {
+
+            color: var(--amarelo);
+
+            font-weight: 700;
+
+            margin-bottom: 18px;
+        }
+
+
+        .instagram-btn {
+
+            display: inline-block;
+
+            background: var(--vermelho);
+
+            padding: 12px 24px;
+
+            border-radius: 30px;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            transition: .3s;
+        }
+
+
+        .instagram-btn:hover {
+
+            transform: scale(1.04);
+
+            background: #ff1d2b;
+        }
+
+
+        /* =========================
+           FOOD TRUCK
+        ========================= */
+
+        .foodtruck {
+
+            text-align: center;
+
+            padding: 35px 20px;
+
+            border-top: 1px solid var(--borda);
+
+            border-bottom: 1px solid var(--borda);
+        }
+
+
+        .foodtruck-icon {
+
+            font-size: 45px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .foodtruck h2 {
+
+            font-family: var(--fonte-titulo);
+
+            font-size: 27px;
+        }
+
+
+        .foodtruck p {
+
+            color: var(--cinza);
+
+            font-size: 13px;
+
+            max-width: 350px;
+
+            margin: 8px auto 0;
+
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+
+            text-align: center;
+
+            padding: 30px 20px 45px;
+
+            color: #777;
+
+            font-size: 11px;
+        }
+
+
+        footer strong {
+
+            display: block;
+
+            color: white;
+
+            font-family: var(--fonte-titulo);
+
+            font-size: 24px;
+
+            margin-bottom: 5px;
+        }
+
+
+        footer a {
+
+            color: var(--amarelo);
+
+            font-weight: 600;
+        }
+
+
+        /* =========================
+           DESKTOP
+        ========================= */
+
+        @media (min-width: 700px) {
+
+            .container {
+
+                max-width: 700px;
+            }
+
+            .categorias {
+
+                max-width: 700px;
+            }
+
+            .produto-imagem {
+
+                height: 280px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         HERO
+    ========================= -->
+
+    <header class="hero">
+
+        <div class="truck-icon">
+            🚚
+        </div>
+
+        <h1 class="logo">
+            LA FAVORITA
+            <span>FOOD</span>
+        </h1>
+
+        <p class="slogan">
+            Seu lanche favorito está aqui!
+            Sabor, qualidade e aquele lanche caprichado.
+        </p>
+
+        <div class="hero-badge">
+            🍔 <span>FOOD TRUCK</span> • CARDÁPIO DIGITAL
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================
+         CATEGORIAS
+    ========================= -->
+
+    <div class="categorias-wrapper">
+
+        <nav class="categorias">
+
+            <a href="#lanches" class="categoria ativa">
+                🍔 Lanches
+            </a>
+
+            <a href="#especiais" class="categoria">
+                🔥 Especiais
+            </a>
+
+            <a href="#porcoes" class="categoria">
+                🍟 Porções
+            </a>
+
+            <a href="#bebidas" class="categoria">
+                🥤 Bebidas
+            </a>
+
+            <a href="#combos" class="categoria">
+                ⭐ Combos
+            </a>
+
+            <a href="#promocoes" class="categoria">
+                🎁 Promoções
+            </a>
+
+        </nav>
+
+    </div>
+
+
+
+    <main class="container">
+
+
+        <!-- =========================
+             LANCHES
+        ========================= -->
+
+        <section class="menu-section" id="lanches">
+
+            <div class="titulo-secao">
+
+                <div class="linha"></div>
+
+                <h2>🍔 LANCHES</h2>
+
+            </div>
+
+
+            <article class="produto">
+
+                <img
+                    src="img/x-salada.jpg"
+                    alt="X-Salada"
+                    class="produto-imagem"
+                >
+
+                <div class="produto-info">
+
+                    <div class="produto-topo">
+
+                        <h3 class="produto-nome">
+                            X-Salada
+                        </h3>
+
+                        <span class="produto-preco">
+                            R$ 00,00
+                        </span>
+
+                    </div>
+
+                    <p class="produto-descricao">
+                        Hambúrguer, queijo, alface, tomate
+                        e molho especial.
+                    </p>
+
+                    <p class="ingredientes">
+                        Pão • Hambúrguer • Queijo • Alface •
+                        Tomate • Molho especial
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <article class="produto">
+
+                <img
+                    src="img/x-bacon.jpg"
+                    alt="X-Bacon"
+                    class="produto-imagem"
+                >
+
+                <div class="produto-info">
+
+                    <div class="produto-topo">
+
+                        <h3 class="produto-nome">
+                            X-Bacon
+                        </h3>
+
+                        <span class="produto-preco">
+                            R$ 00,00
+                        </span>
+
+                    </div>
+
+                    <p class="produto-descricao">
+                        Hambúrguer suculento, queijo e bacon
+                        crocante.
+                    </p>
+
+                    <p class="ingredientes">
+                        Pão • Hambúrguer • Queijo • Bacon •
+                        Salada • Molho
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <article class="produto">
+
+                <img
+                    src="img/x-tudo.jpg"
+                    alt="X-Tudo"
+                    class="produto-imagem"
+                >
+
+                <div class="produto-info">
+
+                    <div class="produto-topo">
+
+                        <h3 class="produto-nome">
+                            X-Tudo
+                        </h3>
+
+                        <span class="produto-preco">
+                            R$ 00,00
+                        </span>
+
+                    </div>
+
+                    <p class="produto-descricao">
+                        Um lanche completo e muito recheado
+                        para matar aquela fome.
+                    </p>
+
+                    <p class="ingredientes">
+                        Pão • Hambúrguer • Queijo • Bacon •
+                        Ovo • Salada • Molhos
+                    </p>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+
+        <!-- =========================
+             ESPECIAIS
+        ========================= -->
+
+        <section class="menu-section" id="especiais">
+
+            <div class="titulo-secao">
+
+                <div class="linha"></div>
+
+                <h2>🔥 ESPECIAIS</h2>
+
+            </div>
+
+
+            <article class="produto">
+
+                <img
+                    src="img/burger-especial.jpg"
+                    alt="Burger Especial La Favorita"
+                    class="produto-imagem"
+                >
+
+                <div class="produto-info">
+
+                    <div class="produto-topo">
+
+                        <h3 class="produto-nome">
+                            Burger Especial
+                        </h3>
+
+                        <span class="produto-preco">
+                            R$ 00,00
+                        </span>
+
+                    </div>
+
+                    <p class="produto-descricao">
+                        O sabor especial da La Favorita,
+                        preparado com ingredientes selecionados.
+                    </p>
+
+                    <p class="ingredientes">
+                        Pão especial • Hambúrguer • Queijo •
+                        Ingredientes especiais
+                    </p>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+
+        <!-- =========================
+             PORÇÕES
+        ========================= -->
+
+        <section class="menu-section" id="porcoes">
+
+            <div class="titulo-secao">
+
+                <div class="linha"></div>
+
+                <h2>🍟 PORÇÕES</h2>
+
+            </div>
+
+
+            <article class="produto">
+
+                <img
+                    src="img/batata.jpg"
+                    alt="Batata Frita"
+                    class="produto-imagem"
+                >
+
+                <div class="produto-info">
+
+                    <div class="produto-topo">
+
+                        <h3 class="produto-nome">
+                            Batata Frita
+                        </h3>
+
+                        <span class="produto-preco">
+                            R$ 00,00
+                        </span>
+
+                    </div>
+
+                    <p class="produto-descricao">
+                        Batatas crocantes e douradas.
+                    </p>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+
+        <!-- =========================
+             BEBIDAS
+        ========================= -->
+
+        <section class="menu-section" id="bebidas">
+
+            <div class="titulo-secao">
+
+                <div class="linha"></div>
+
+                <h2>🥤 BEBIDAS</h2>
+
+            </div>
+
+
+            <article class="produto">
+
+                <img
+                    src="img/refrigerante.jpg"
+                    alt="Refrigerante"
+                    class="produto-imagem"
+                >
+
+                <div class="produto-info">
+
+                    <div class="produto-topo">
+
+                        <h3 class="produto-nome">
+                            Refrigerante
+                        </h3>
+
+                        <span class="produto-preco">
+                            R$ 00,00
+                        </span>
+
+                    </div>
+
+                    <p class="produto-descricao">
+                        Consulte os sabores disponíveis.
+                    </p>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+
+        <!-- =========================
+             COMBOS
+        ========================= -->
+
+        <section class="menu-section" id="combos">
+
+            <div class="titulo-secao">
+
+                <div class="linha"></div>
+
+                <h2>⭐ COMBOS</h2>
+
+            </div>
+
+
+            <article class="produto">
+
+                <img
+                    src="img/combo.jpg"
+                    alt="Combo La Favorita"
+                    class="produto-imagem"
+                >
+
+                <div class="produto-info">
+
+                    <div class="produto-topo">
+
+                        <h3 class="produto-nome">
+                            Combo Favorita
+                        </h3>
+
+                        <span class="produto-preco">
+                            R$ 00,00
+                        </span>
+
+                    </div>
+
+                    <p class="produto-descricao">
+                        Lanche + batata + bebida.
+                    </p>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+
+        <!-- =========================
+             PROMOÇÕES
+        ========================= -->
+
+        <section class="promocoes" id="promocoes">
+
+            <div class="titulo-secao">
+
+                <div class="linha"></div>
+
+                <h2>🎁 PROMOÇÕES</h2>
+
+            </div>
+
+
+            <div class="promo-card">
+
+                <div class="promo-label">
+                    PROMOÇÃO DA CASA
+                </div>
+
+                <div class="promo-nome">
+                    COMBO FAVORITA
+                </div>
+
+                <p class="promo-descricao">
+                    Lanche + batata + bebida.
+                </p>
+
+                <div class="promo-preco">
+
+                    <span class="promo-antigo">
+                        R$ 00,00
+                    </span>
+
+                    <span class="promo-novo">
+                        R$ 00,00
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =========================
+             DESTAQUE
+        ========================= -->
+
+        <section class="destaque">
+
+            <img
+                src="img/destaque.jpg"
+                alt="Destaque La Favorita Food"
+            >
+
+            <div class="destaque-info">
+
+                <div class="destaque-label">
+                    ⭐ DESTAQUE DA CASA
+                </div>
+
+                <h2>
+                    LA FAVORITA
+                </h2>
+
+                <p>
+                    Um dos sabores especiais
+                    da nossa casa.
+                </p>
+
+                <span class="destaque-preco">
+                    R$ 00,00
+                </span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             FOOD TRUCK
+        ========================= -->
+
+        <section class="foodtruck">
+
+            <div class="foodtruck-icon">
+                🚚
+            </div>
+
+            <h2>
+                LA FAVORITA FOOD
+            </h2>
+
+            <p>
+                Leve, saboroso e feito para
+                matar aquela fome.
+            </p>
+
+        </section>
+
+
+
+        <!-- =========================
+             INSTAGRAM
+        ========================= -->
+
+        <section class="instagram">
+
+            <div class="instagram-icon">
+                📸
+            </div>
+
+            <h2>
+                SIGA A LA FAVORITA
+            </h2>
+
+            <p>
+                Acompanhe nossas novidades,
+                promoções e novidades pelo Instagram.
+            </p>
+
+            <div class="instagram-user">
+                @la_favorita_food
+            </div>
+
+            <a
+                class="instagram-btn"
+                href="https://www.instagram.com/la_favorita_food/"
+                target="_blank"
+            >
+                📸 VER INSTAGRAM
+            </a>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer>
+
+        <strong>
+            LA FAVORITA FOOD 🍔
+        </strong>
+
+        <p>
+            Seu lanche favorito.
+        </p>
+
+        <br>
+
+        <a
+            href="https://www.instagram.com/la_favorita_food/"
+            target="_blank"
+        >
+            @la_favorita_food
+        </a>
+
+        <p style="margin-top:15px;">
+            Cardápio digital • Acesse pelo QR Code
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>
